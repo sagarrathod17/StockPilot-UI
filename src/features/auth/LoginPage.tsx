@@ -40,9 +40,10 @@ export function LoginPage() {
         setError(res.message || "Login failed");
       }
     } catch (err: unknown) {
+      const axiosErr = err as { response?: { data?: { message?: string } }; message?: string };
       const msg =
-        (err as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-        "Invalid email or password.";
+        axiosErr?.response?.data?.message ||
+        (axiosErr?.response ? "Invalid email or password." : "Cannot reach API server at http://localhost:5094. Make sure the backend is running.");
       setError(msg);
     }
   };
